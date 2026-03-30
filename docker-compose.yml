@@ -1,0 +1,33 @@
+services:
+  shard-0:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: sharddb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "54781:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  shard-1:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: sharddb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "54782:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  shard-2:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: sharddb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "54783:5432"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
